@@ -177,11 +177,19 @@ def workspace(sb,user):
                 if int(selected["stock"])<qty: st.error("Not enough stock.")
                 else:
                     try:
-                        sb.table("sales").insert({"shop_id":shop["id"],"product_id":selected["id"],"product_name":selected["name"],"category":selected["category"],"quantity":int(qty),"unit_price":price,"total":round(qty*price,2),"cost_total":round(qty*float(selected["cost_price"]),2),"payment_method":payment,"customer_name":customer.strip()}).execute()
-                        sb.table("products").update({"stock":int(selected["stock"])-int(qty)}).eq("id",selected["id"]).eq("shop_id",shop["id"]).execute()
+                        # One database transaction records the sale and reduces stock together.
+                        sb.rpc("record_sale", {
+                            "p_shop_id": shop["id"],
+                            "p_product_id": selected["id"],
+                            "p_quantity": int(qty),
+                            "p_unit_price": price,
+                            "p_payment_method": payment,
+                            "p_customer_name": customer.strip()
+                        }).execute()
                         st.success(f"Sale saved: {rupees(qty*price)}. Stock updated.")
                         st.rerun()
-                    except Exception: st.error("Sale could not be saved. Please retry and check the database.")
+                    except Exception as exc:
+                        st.error("Sale could not be saved. Check available stock and database setup, then retry.")
     elif page=="Sales History":
         st.subheader("Sales history")
         if s.empty: st.info("No sales recorded yet.")

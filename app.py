@@ -213,7 +213,10 @@ def workspace(sb,user):
             st.rerun()
 
 st.session_state.setdefault("user",None)
-sb=connect()
+# Keep one Supabase client in the Streamlit session so its auth token survives reruns.
+if "supabase" not in st.session_state:
+    st.session_state.supabase=connect()
+sb=st.session_state.supabase
 if sb is None:
     st.markdown('<div class="hero"><h1>🛍️ SmartShop</h1><p>One simple business hub for every shop.</p></div>',unsafe_allow_html=True)
     st.error("Secure login is ready in the app, but it needs a Supabase connection before anyone can register.")

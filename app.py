@@ -17,37 +17,150 @@ st.set_page_config(
 # =========================================================
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --ink: #172b25;
+  --muted: #718078;
+  --green: #16845b;
+  --mint: #e9f7ef;
+  --line: #e7eee9;
+}
+html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+.stApp {
+  background: linear-gradient(180deg, #f4faf6 0%, #f8faf9 42%, #f4f7f5 100%);
+  color: var(--ink);
+}
 .block-container {
-    max-width: 100% !important;
-    padding: 1rem 2rem !important;
+  max-width: 1480px !important;
+  padding: 1.7rem 2.4rem 3rem !important;
 }
-
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #102f27 0%, #174638 100%);
+  border-right: 0;
+}
+[data-testid="stSidebar"] * { color: #f1fff7 !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
+  color: #baf2d0 !important;
+  font-size: 1rem;
+  letter-spacing: .04em;
+}
 .header {
-    background: linear-gradient(90deg, #0d47a1, #1976d2);
-    padding: 25px;
-    border-radius: 15px;
-    color: white;
-    text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #103c30 0%, #167653 55%, #39a66e 100%);
+  padding: 34px 38px;
+  border-radius: 24px;
+  color: white;
+  text-align: left;
+  box-shadow: 0 18px 42px rgba(24, 105, 72, .18);
+  margin: 4px 0 26px;
 }
-
+.header:after {
+  content: "🛒";
+  position: absolute;
+  right: 6%;
+  top: 5px;
+  font-size: 100px;
+  opacity: .13;
+  transform: rotate(-12deg);
+}
+.header h1 {
+  color: white !important;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0 0 8px;
+}
+.header p {
+  color: #dcf8e8 !important;
+  font-size: 1.02rem;
+  margin: 0;
+  font-weight: 500;
+}
 .kpi {
-    background: #e3f2fd;
-    padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-    border: 1px solid #90caf9;
+  min-height: 128px;
+  background: white;
+  padding: 23px 22px;
+  border-radius: 20px;
+  text-align: left;
+  border: 1px solid #e7eee9;
+  box-shadow: 0 8px 24px rgba(27, 67, 49, .055);
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-
+.kpi:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(27,67,49,.10); }
+.kpi:after {
+  content: "";
+  position: absolute;
+  width: 72px; height: 72px;
+  right: -20px; top: -22px;
+  border-radius: 50%;
+  background: #e8f7ed;
+}
+div[data-testid="column"]:nth-child(2) .kpi:after { background: #fff2df; }
+div[data-testid="column"]:nth-child(3) .kpi:after { background: #eeeaff; }
+div[data-testid="column"]:nth-child(4) .kpi:after { background: #e5f3ff; }
 .kpi h2 {
-    color: #0d47a1;
-    margin: 0;
+  color: #176b4c;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  margin: 4px 0 9px;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
 }
-
+.kpi p {
+  color: #75847b;
+  font-size: .9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin: 0;
+}
 .section {
-    color: #0d47a1;
-    font-size: 25px;
-    font-weight: bold;
-    margin-top: 25px;
+  color: #183d30;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 30px 0 13px;
+  letter-spacing: -.4px;
+}
+[data-testid="stPlotlyChart"] {
+  background: white;
+  border: 1px solid #e8eee9;
+  border-radius: 18px;
+  padding: 12px 12px 4px;
+  box-shadow: 0 7px 22px rgba(27,67,49,.045);
+  margin-bottom: 12px;
+}
+[data-testid="stDataFrame"] {
+  border: 1px solid #e4ece6;
+  border-radius: 16px;
+  overflow: hidden;
+}
+[data-testid="stAlert"] { border-radius: 14px; }
+.stButton > button {
+  border-radius: 12px;
+  font-weight: 700;
+}
+h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+hr { border-color: #e3ebe5; }
+footer { visibility: hidden; }
+@media (max-width: 900px) {
+  .block-container { padding: 1rem 1rem 2rem !important; }
+  .header { padding: 26px 22px; }
+  .header:after { font-size: 64px; right: 4%; top: 20px; }
+  .kpi { padding: 18px 16px; min-height: 112px; }
 }
 </style>
 """, unsafe_allow_html=True)

@@ -1,59 +1,38 @@
-# 🛒 Supermarket Sales Analytics Dashboard
+# SmartShop — Business Management & Analytics
 
-[![Deploy on Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=Aishwarya-Rgowda%2Fsupermarket-sales-Analytics&branch=main&mainModule=app.py)
+A multi-business shop management MVP for grocery stores, fashion shops, electronics retailers, pharmacies, cafés and other small businesses.
 
-**Click the Deploy on Streamlit badge above** to publish this dashboard using Streamlit Community Cloud.
+## Included
+- Email/password registration and login through Supabase Auth
+- A separate private shop workspace for each owner
+- Product catalogue and stock tracking
+- Sale entry with stock reduction
+- Sales history and CSV export
+- Revenue, estimated gross-profit and low-stock overview
+- Business reports and CSV export
 
-## 📌 Project Overview
+## One-time cloud setup
+The app needs a Supabase project before registration/login can work. It does not store passwords or secret keys in GitHub.
 
-This project is an interactive Supermarket Sales Analytics Dashboard developed using Python and Streamlit. It helps analyze supermarket sales data through tables, charts, and interactive visualizations.
+1. Create a free project at https://supabase.com/.
+2. Open **SQL Editor → New query**.
+3. Copy all of schema.sql into the editor and click **Run**.
+4. Open **Project Settings → API** and copy the Project URL and **anon/public** key. Do not use the service-role key.
+5. In Streamlit Community Cloud, open this app's **Settings → Secrets** and add:
 
-## ✨ Features
-- Sales data analysis
-- Product-wise, category-wise and date-wise analysis
-- Interactive Plotly charts
-- KPI cards and key insights
-- City, category, customer type and payment filters
-- Dataset Explorer
-- CSV fallback when MongoDB is unavailable
+   SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"
+   SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY"
 
-## 🛠️ Technologies Used
-- Python
-- Streamlit
-- Pandas
-- Plotly
-- MongoDB
+6. Save and reboot the app. If email confirmation is enabled in Supabase Auth, users must verify their email before logging in.
 
-## 🚀 Deploy Online (Free)
+## Deploy
+- Repository: Aishwarya-Rgowda/supermarket-sales-Analytics
+- Branch: smartshop-multi-store
+- Main file: app.py
 
-1. Click the **Deploy on Streamlit** badge at the top of this README.
-2. Sign in to Streamlit Community Cloud using GitHub.
-3. Approve the requested GitHub access.
-4. Confirm these settings:
-   - Repository: `Aishwarya-Rgowda/supermarket-sales-Analytics`
-   - Branch: `main`
-   - Main file path: `app.py`
-5. Click **Deploy** and wait for the app to finish building.
-
-The app reads `supermarket_sales.csv` as a fallback when the local MongoDB server is unavailable. A local MongoDB server is not hosted by Streamlit Cloud.
-
-## 📂 Project Files
-- `app.py` – Main Streamlit application
-- `supermarket_sales.csv` – Sales dataset
-- `import_data.py` – Data import script
-- `import_mongodb.py` – MongoDB connection/import script
-- `requirements.txt` – Required Python libraries
-
-## ▶️ Run Locally
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the dashboard:
-
-```bash
-streamlit run app.py
-```
+## Security and MVP limitations
+- Supabase Auth handles passwords.
+- Row Level Security policies in schema.sql isolate each shop's records by authenticated owner.
+- Only the Supabase anon/public key belongs in Streamlit secrets. Never commit keys to GitHub.
+- This is an MVP, not yet a production POS/accounting system. The sale and stock update are currently separate database operations; a production release should use one atomic database transaction/RPC and add audit logs, backups, invoice/tax rules, role management and monitoring.
+- Gross profit is estimated from recorded item cost prices and excludes overheads such as rent, wages and taxes.

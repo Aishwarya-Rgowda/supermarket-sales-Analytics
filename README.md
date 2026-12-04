@@ -34,5 +34,6 @@ The app needs a Supabase project before registration/login can work. It does not
 - Supabase Auth handles passwords.
 - Row Level Security policies in schema.sql isolate each shop's records by authenticated owner.
 - Only the Supabase anon/public key belongs in Streamlit secrets. Never commit keys to GitHub.
-- This is an MVP, not yet a production POS/accounting system. The sale and stock update are currently separate database operations; a production release should use one atomic database transaction/RPC and add audit logs, backups, invoice/tax rules, role management and monitoring.
+- Sale recording and stock reduction use the `record_sale` PostgreSQL function in `schema.sql`, so both changes happen in one database transaction and insufficient stock is rejected.
+- This is still an MVP, not a certified production POS/accounting system. Before commercial use, add audit logs, automated backups, invoice/tax rules for the relevant jurisdiction, role management, monitoring and operational testing.
 - Gross profit is estimated from recorded item cost prices and excludes overheads such as rent, wages and taxes.
